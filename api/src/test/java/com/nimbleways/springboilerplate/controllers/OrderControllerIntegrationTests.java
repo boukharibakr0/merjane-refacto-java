@@ -2,7 +2,6 @@ package com.nimbleways.springboilerplate.controllers;
 
 import com.nimbleways.springboilerplate.entities.Order;
 import com.nimbleways.springboilerplate.entities.Product;
-import com.nimbleways.springboilerplate.entities.ProductType;
 import com.nimbleways.springboilerplate.repositories.OrderRepository;
 import com.nimbleways.springboilerplate.repositories.ProductRepository;
 import com.nimbleways.springboilerplate.services.implementations.NotificationService;
@@ -17,6 +16,9 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Set;
 
+import static com.nimbleways.springboilerplate.utils.ProductFixtures.expirableProduct;
+import static com.nimbleways.springboilerplate.utils.ProductFixtures.normalProduct;
+import static com.nimbleways.springboilerplate.utils.ProductFixtures.seasonalProduct;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -193,18 +195,5 @@ class OrderControllerIntegrationTests {
 
     private int availableStockOf(Product product) {
         return productRepository.findById(product.getId()).orElseThrow().getAvailable();
-    }
-
-    private static Product normalProduct(String name, int available, int leadTime) {
-        return new Product(null, leadTime, available, ProductType.NORMAL, name, null, null, null);
-    }
-
-    private static Product seasonalProduct(String name, int available, int leadTime,
-                                           LocalDate seasonStartDate, LocalDate seasonEndDate) {
-        return new Product(null, leadTime, available, ProductType.SEASONAL, name, null, seasonStartDate, seasonEndDate);
-    }
-
-    private static Product expirableProduct(String name, int available, int leadTime, LocalDate expiryDate) {
-        return new Product(null, leadTime, available, ProductType.EXPIRABLE, name, expiryDate, null, null);
     }
 }

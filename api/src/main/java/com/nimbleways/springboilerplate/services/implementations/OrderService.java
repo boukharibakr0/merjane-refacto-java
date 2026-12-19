@@ -4,52 +4,46 @@ import com.nimbleways.springboilerplate.entities.Order;
 import com.nimbleways.springboilerplate.entities.Product;
 import com.nimbleways.springboilerplate.entities.ProductType;
 import com.nimbleways.springboilerplate.repositories.OrderRepository;
-import com.nimbleways.springboilerplate.repositories.ProductRepository;
-import lombok.RequiredArgsConstructor;
+import com.nimbleways.springboilerplate.services.implementations.handlers.ProductOrderHandler;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
 
+@Slf4j
 @Service
-@RequiredArgsConstructor
 public class OrderService {
 
     private final OrderRepository orderRepository;
-    private final ProductRepository productRepository;
-    private final ProductService productService;
+    private final Map<ProductType, ProductOrderHandler> handlersByType = new EnumMap<>(ProductType.class);
 
+    public OrderService(OrderRepository orderRepository, List<ProductOrderHandler> handlers) {
+        this.orderRepository = orderRepository;
+        handlers.forEach(handler -> handlersByType.put(handler.supportedType(), handler));
+    }
+
+    /**
+     * Applies the order to the stock of each ordered product, in a single transaction.
+     */
     @Transactional
     public Order processOrder(Long orderId) {
         Order order = orderRepository.findById(orderId).orElseThrow();
-        for (Product p : order.getItems()) {
-            if (p.getType() == ProductType.NORMAL) {
-                if (p.getAvailable() > 0) {
-                    p.setAvailable(p.getAvailable() - 1);
-                    productRepository.save(p);
-                } else {
-                    int leadTime = p.getLeadTime();
-                    if (leadTime > 0) {
-                        productService.notifyDelay(leadTime, p);
-                    }
-                }
-            } else if (p.getType() == ProductType.SEASONAL) {
-                if ((LocalDate.now().isAfter(p.getSeasonStartDate()) && LocalDate.now().isBefore(p.getSeasonEndDate())
-                        && p.getAvailable() > 0)) {
-                    p.setAvailable(p.getAvailable() - 1);
-                    productRepository.save(p);
-                } else {
-                    productService.handleSeasonalProduct(p);
-                }
-            } else if (p.getType() == ProductType.EXPIRABLE) {
-                if (p.getAvailable() > 0 && p.getExpiryDate().isAfter(LocalDate.now())) {
-                    p.setAvailable(p.getAvailable() - 1);
-                    productRepository.save(p);
-                } else {
-                    productService.handleExpiredProduct(p);
-                }
-            }
-        }
+        order.getItems().forEach(this::handleOrderedProduct);
         return order;
+    }
+
+    /**
+     * Products whose type has no handler are skipped.
+     */
+    private void handleOrderedProduct(Product product) {
+        ProductOrderHandler handler = handlersByType.get(product.getType());
+        if (handler == null) {
+            log.warn("Product {} has no handled type ({}), it is skipped", product.getId(), product.getType());
+            return;
+        }
+        handler.handleOrder(product);
     }
 }

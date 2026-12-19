@@ -39,4 +39,16 @@ public class Product {
 
     @Column(name = "season_end_date")
     private LocalDate seasonEndDate;
+
+    public boolean hasStock() {
+        return available > 0;
+    }
+
+    public void removeOneUnitFromStock() {
+        available = available - 1;
+    }
+
+    public void clearStock() {
+        available = 0;
+    }
 }
