@@ -55,6 +55,13 @@ class OrderControllerIntegrationTests {
     }
 
     @Test
+    void processOrderReturnsNotFoundForAnUnknownOrder() throws Exception {
+        mockMvc.perform(post("/orders/{orderId}/processOrder", Long.MAX_VALUE)
+                        .contentType("application/json"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     void processOrderHandlesEveryProductOfTheOrder() throws Exception {
         Product cable = normalProduct("USB Cable", 30, 15);
         Product butter = expirableProduct("Butter", 30, 15, TODAY.plusDays(26));

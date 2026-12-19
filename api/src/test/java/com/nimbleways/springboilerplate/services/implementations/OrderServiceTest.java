@@ -20,6 +20,7 @@ import java.util.Set;
 import static com.nimbleways.springboilerplate.utils.ProductFixtures.expirableProduct;
 import static com.nimbleways.springboilerplate.utils.ProductFixtures.normalProduct;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
@@ -70,5 +71,14 @@ class OrderServiceTest {
         verify(normalHandler).supportedType();
         verify(expirableHandler).supportedType();
         verifyNoMoreInteractions(normalHandler, expirableHandler);
+    }
+
+    @Test
+    void failsWhenTheOrderDoesNotExist() {
+        when(orderRepository.findById(42L)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> orderService.processOrder(42L))
+                .isInstanceOf(OrderNotFoundException.class)
+                .hasMessage("Order 42 not found");
     }
 }

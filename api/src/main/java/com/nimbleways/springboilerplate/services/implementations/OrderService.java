@@ -27,10 +27,13 @@ public class OrderService {
 
     /**
      * Applies the order to the stock of each ordered product, in a single transaction.
+     *
+     * @throws OrderNotFoundException if no order exists with this id
      */
     @Transactional
     public Order processOrder(Long orderId) {
-        Order order = orderRepository.findById(orderId).orElseThrow();
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new OrderNotFoundException(orderId));
         order.getItems().forEach(this::handleOrderedProduct);
         return order;
     }
