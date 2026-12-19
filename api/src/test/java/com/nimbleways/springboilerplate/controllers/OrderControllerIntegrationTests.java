@@ -26,7 +26,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
-class MyControllerIntegrationTests {
+class OrderControllerIntegrationTests {
 
     private static final LocalDate TODAY = LocalDate.now();
 
