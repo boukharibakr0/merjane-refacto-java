@@ -2,6 +2,7 @@ package com.nimbleways.springboilerplate.controllers;
 
 import com.nimbleways.springboilerplate.entities.Order;
 import com.nimbleways.springboilerplate.entities.Product;
+import com.nimbleways.springboilerplate.entities.ProductType;
 import com.nimbleways.springboilerplate.repositories.OrderRepository;
 import com.nimbleways.springboilerplate.repositories.ProductRepository;
 import com.nimbleways.springboilerplate.services.implementations.NotificationService;
@@ -195,15 +196,15 @@ class MyControllerIntegrationTests {
     }
 
     private static Product normalProduct(String name, int available, int leadTime) {
-        return new Product(null, leadTime, available, "NORMAL", name, null, null, null);
+        return new Product(null, leadTime, available, ProductType.NORMAL, name, null, null, null);
     }
 
     private static Product seasonalProduct(String name, int available, int leadTime,
                                            LocalDate seasonStartDate, LocalDate seasonEndDate) {
-        return new Product(null, leadTime, available, "SEASONAL", name, null, seasonStartDate, seasonEndDate);
+        return new Product(null, leadTime, available, ProductType.SEASONAL, name, null, seasonStartDate, seasonEndDate);
     }
 
     private static Product expirableProduct(String name, int available, int leadTime, LocalDate expiryDate) {
-        return new Product(null, leadTime, available, "EXPIRABLE", name, expiryDate, null, null);
+        return new Product(null, leadTime, available, ProductType.EXPIRABLE, name, expiryDate, null, null);
     }
 }
