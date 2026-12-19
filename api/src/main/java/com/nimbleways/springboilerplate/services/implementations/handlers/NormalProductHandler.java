@@ -7,6 +7,8 @@ import com.nimbleways.springboilerplate.services.implementations.NotificationSer
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import static com.nimbleways.springboilerplate.entities.ProductType.NORMAL;
+
 @Component
 @RequiredArgsConstructor
 public class NormalProductHandler implements ProductOrderHandler {
@@ -16,7 +18,7 @@ public class NormalProductHandler implements ProductOrderHandler {
 
     @Override
     public ProductType supportedType() {
-        return ProductType.NORMAL;
+        return NORMAL;
     }
 
     /**

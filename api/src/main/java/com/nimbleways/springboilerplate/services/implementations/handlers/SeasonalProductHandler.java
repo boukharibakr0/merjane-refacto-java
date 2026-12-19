@@ -10,6 +10,8 @@ import org.springframework.stereotype.Component;
 import java.time.Clock;
 import java.time.LocalDate;
 
+import static com.nimbleways.springboilerplate.entities.ProductType.SEASONAL;
+
 @Component
 @RequiredArgsConstructor
 public class SeasonalProductHandler implements ProductOrderHandler {
@@ -20,7 +22,7 @@ public class SeasonalProductHandler implements ProductOrderHandler {
 
     @Override
     public ProductType supportedType() {
-        return ProductType.SEASONAL;
+        return SEASONAL;
     }
 
     /**

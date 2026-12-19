@@ -10,6 +10,8 @@ import org.springframework.stereotype.Component;
 import java.time.Clock;
 import java.time.LocalDate;
 
+import static com.nimbleways.springboilerplate.entities.ProductType.EXPIRABLE;
+
 @Component
 @RequiredArgsConstructor
 public class ExpirableProductHandler implements ProductOrderHandler {
@@ -20,7 +22,7 @@ public class ExpirableProductHandler implements ProductOrderHandler {
 
     @Override
     public ProductType supportedType() {
-        return ProductType.EXPIRABLE;
+        return EXPIRABLE;
     }
 
     /**

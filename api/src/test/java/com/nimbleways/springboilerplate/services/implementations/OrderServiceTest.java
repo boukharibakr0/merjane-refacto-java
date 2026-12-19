@@ -2,7 +2,6 @@ package com.nimbleways.springboilerplate.services.implementations;
 
 import com.nimbleways.springboilerplate.entities.Order;
 import com.nimbleways.springboilerplate.entities.Product;
-import com.nimbleways.springboilerplate.entities.ProductType;
 import com.nimbleways.springboilerplate.repositories.OrderRepository;
 import com.nimbleways.springboilerplate.services.implementations.handlers.ProductOrderHandler;
 import com.nimbleways.springboilerplate.utils.Annotations.UnitTest;
@@ -17,6 +16,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+import static com.nimbleways.springboilerplate.entities.ProductType.EXPIRABLE;
+import static com.nimbleways.springboilerplate.entities.ProductType.NORMAL;
 import static com.nimbleways.springboilerplate.utils.ProductFixtures.expirableProduct;
 import static com.nimbleways.springboilerplate.utils.ProductFixtures.normalProduct;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -42,8 +43,8 @@ class OrderServiceTest {
 
     @BeforeEach
     void setUp() {
-        when(normalHandler.supportedType()).thenReturn(ProductType.NORMAL);
-        when(expirableHandler.supportedType()).thenReturn(ProductType.EXPIRABLE);
+        when(normalHandler.supportedType()).thenReturn(NORMAL);
+        when(expirableHandler.supportedType()).thenReturn(EXPIRABLE);
         orderService = new OrderService(orderRepository, List.of(normalHandler, expirableHandler));
     }
 
